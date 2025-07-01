@@ -29,4 +29,78 @@ bool inverse_kinematics(DH &robot,
     float tolerance = 1e-3,
     int maxIterations = 1000);
 
-#endif // KINEMATICS_H 
+/**
+ * @brief Calculates all possible IK solutions for robots with analytical solutions.
+ *
+ * @param robot DH object representing the robot.
+ * @param desiredTransform Desired end-effector transformation.
+ * @param solutions Vector of all possible joint configurations.
+ * @return int Number of valid solutions found.
+ */
+int inverse_kinematics_analytical(
+    const DH &robot,
+    const Eigen::Matrix4f &desiredTransform,
+    std::vector<Eigen::VectorXf> &solutions);
+
+/**
+ * @brief Analytical IK for SCARA robots.
+ *
+ * @param robot DH object representing the SCARA robot.
+ * @param desiredTransform Desired end-effector transformation.
+ * @param solutions Vector to store the solutions (up to 2).
+ * @return int Number of valid solutions found.
+ */
+int inverse_kinematics_scara(
+    const DH &robot,
+    const Eigen::Matrix4f &desiredTransform,
+    std::vector<Eigen::VectorXf> &solutions);
+
+/**
+ * @brief Analytical IK for Cartesian robots.
+ *
+ * @param robot DH object representing the Cartesian robot.
+ * @param desiredTransform Desired end-effector transformation.
+ * @param solution Solution vector.
+ * @return bool True if solution found.
+ */
+bool inverse_kinematics_cartesian(
+    const DH &robot,
+    const Eigen::Matrix4f &desiredTransform,
+    Eigen::VectorXf &solution);
+
+/**
+ * @brief Analytical IK for 2R planar robots.
+ *
+ * @param robot DH object representing the 2R robot.
+ * @param desiredTransform Desired end-effector transformation.
+ * @param solutions Vector to store the solutions (up to 2).
+ * @return int Number of valid solutions found.
+ */
+int inverse_kinematics_2r(
+    const DH &robot,
+    const Eigen::Matrix4f &desiredTransform,
+    std::vector<Eigen::VectorXf> &solutions);
+
+/**
+ * @brief Select the best IK solution based on current joint configuration.
+ *
+ * @param currentJoints Current joint configuration.
+ * @param solutions Vector of possible solutions.
+ * @return int Index of the best solution, or -1 if no valid solution.
+ */
+int selectBestIKSolution(
+    const Eigen::VectorXf &currentJoints,
+    const std::vector<Eigen::VectorXf> &solutions);
+
+/**
+ * @brief Compute joint distance metric for solution selection.
+ *
+ * @param joints1 First joint configuration.
+ * @param joints2 Second joint configuration.
+ * @return float Distance metric.
+ */
+float computeJointDistance(
+    const Eigen::VectorXf &joints1,
+    const Eigen::VectorXf &joints2);
+
+#endif // KINEMATICS_H
